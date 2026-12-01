@@ -17,8 +17,8 @@ body {
   height: 25px;
   position: absolute;
   border-radius: 50%;
-  left: 100px;   /* Uncomment if you want to set a "starting" position */
-  top: 100px;    /* Uncomment if you want to set a "starting" position */
+  left: 100px;   
+  top: 100px;    
 }
  
 #paddle1 {
