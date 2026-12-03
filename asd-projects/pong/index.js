@@ -12,6 +12,8 @@ function runProgram() {
   const FRAMES_PER_SECOND_INTERVAL = 1000 / FRAME_RATE;
   const boardHeight = $("#board").height();
   const boardTop = 0;
+  const boardWidth = $("#board").width();
+  const boardLeft = 0;
   // Game Item Objects
   const leftPaddle = Paddle("#paddle1");
   const rightPaddle = Paddle("#paddle2");
@@ -33,6 +35,7 @@ function runProgram() {
     redrawPaddle();
     moveBall();
     redrawBall();
+    resetBall();
     paddleCollisions();
     wallCollisions();
   }
@@ -141,8 +144,9 @@ function runProgram() {
 
   function paddleCollisions() {
     if (ball.x >= leftPaddle.x + leftPaddle.width && ball.y <= leftPaddle.y &&
-       ball.y >= leftPaddle.y + leftPaddle.height) {
+        ball.y >= leftPaddle.y + leftPaddle.height) {
       ball.speedX *= -1;
+      redrawBall();
     }
   }
 
@@ -154,6 +158,13 @@ function runProgram() {
   function redrawBall() {
     $("#ball").css("left", ball.x);
     $("#ball").css("top", ball.y)
+  }
+
+  function resetBall() {
+    if (ball.x + ball.width >= boardWidth || ball.x <= boardLeft) {
+      ball.x = boardWidth / 2;
+      ball.y = boardHeight / 2;
+    }
   }
 
   function endGame() {
