@@ -4,21 +4,21 @@ body {
 }
 
 #board {
-  width: 700px;
+  width: 1305px;
   height: 500px;
   border: 1px solid white;
   background-color: black;
-  position: relative;
+  position: absolute;
 }
 
 #ball {
-  background-color: rgb(255, 255, 255);
+  background-color: white;
   width: 25px;
   height: 25px;
   position: absolute;
   border-radius: 50%;
-  left: 100px;   
-  top: 100px;    
+  left: 640px;   
+  top: 240px;    
 }
  
 #paddle1 {
@@ -37,6 +37,14 @@ body {
   height: 100px;
   position: absolute;
   border-radius: 20%;
-  left: 690px;
+  left: 1295px;
   top: 200px;
+}
+
+#middleLine {
+  background-color: white;
+  width: 5px;
+  height: 500px;
+  position: absolute;
+  left: 650px;
 }
