@@ -30,6 +30,7 @@ function runProgram() {
   On each "tick" of the timer, a new frame is dynamically drawn using JavaScript
   by calling this function and executing the code inside.
   */
+ // updates the frame
   function newFrame() {
     movePaddle();
     redrawPaddle();
@@ -62,6 +63,7 @@ function runProgram() {
     return paddleInstance;
   }
 
+  // creates an object for the ball gameitem
   function Ball(ballId) {
     const ballInstance = {};
     ballInstance.id = ballId;
@@ -77,20 +79,20 @@ function runProgram() {
   // makes paddles move when keys are pressed
   function handleKeydown(event) {
     if (event.key === "w") {
-      leftPaddle.speedY = -5;
+      leftPaddle.speedY = -8;
     }
     if (event.key === "s") {
-      leftPaddle.speedY = 5;
+      leftPaddle.speedY = 8;
     }
 
     if (event.key === "ArrowUp") {
-      rightPaddle.speedY = -5;
+      rightPaddle.speedY = -8;
     }
     if (event.key === "ArrowDown") {
-      rightPaddle.speedY = 5;
+      rightPaddle.speedY = 8;
     }
   }
-
+  // makes paddles stop moving when keys are released
   function handleKeyup(event) {
     if (event.key === "w") {
       leftPaddle.speedY = 0;
@@ -107,16 +109,19 @@ function runProgram() {
     }
   }
 
+  // updates the paddles' y position
   function movePaddle() {
     leftPaddle.y += leftPaddle.speedY;
     rightPaddle.y += rightPaddle.speedY;
   }
 
+  // updates the html of the paddle
   function redrawPaddle() {
     $("#paddle1").css("top", leftPaddle.y);
     $("#paddle2").css("top", rightPaddle.y);
   }
 
+  // keeps the paddles and ball within the bounds of the board
   function wallCollisions() {
    if (leftPaddle.y <= boardTop) {
     leftPaddle.y = boardTop;
@@ -143,6 +148,7 @@ function runProgram() {
    }
   }
 
+  // makes the ball bounce off of the paddles
   function paddleCollisions() {
     if (ball.x <= leftPaddle.x + leftPaddle.width && ball.y >= leftPaddle.y && ball.y + ball.height <= leftPaddle.y + leftPaddle.height) {
       ball.speedX *= -1;
@@ -152,16 +158,19 @@ function runProgram() {
     }
   }
 
+  // updates the balls x and y positions
   function moveBall() {
     ball.x += ball.speedX;
     ball.y += ball.speedY; 
   }
 
+  // updates the ball position in the html
   function redrawBall() {
     $("#ball").css("left", ball.x);
     $("#ball").css("top", ball.y)
   }
 
+  // makes the ball reset in the middle, when it goes too far left or right
   function resetBall() {
     if (ball.x + ball.width >= boardWidth || ball.x <= boardLeft) {
       ball.x = boardWidth / 2;
@@ -169,6 +178,7 @@ function runProgram() {
     }
   }
 
+  // updates the score for each player
   function updateScore() {
     
     if (ball.x + ball.width >= boardWidth) {
@@ -181,6 +191,7 @@ function runProgram() {
     }
   }
 
+  // stops the game
   function endGame() {
     // stop the interval timer
     clearInterval(interval);
