@@ -58,6 +58,7 @@ function runProgram() {
     paddleInstance.y = parseFloat($(paddleId).css("right"));
     paddleInstance.speedX = 0;
     paddleInstance.speedY = 0;
+    paddleInstance.points = 0;
     return paddleInstance;
   }
 
@@ -143,10 +144,11 @@ function runProgram() {
   }
 
   function paddleCollisions() {
-    if (ball.x >= leftPaddle.x + leftPaddle.width && ball.y <= leftPaddle.y &&
-        ball.y >= leftPaddle.y + leftPaddle.height) {
+    if (ball.x <= leftPaddle.x + leftPaddle.width && ball.y >= leftPaddle.y && ball.y + ball.height <= leftPaddle.y + leftPaddle.height) {
       ball.speedX *= -1;
-      redrawBall();
+    }
+    if (ball.x + ball.width >= rightPaddle.x && ball.y >= rightPaddle.y && ball.y + ball.height <= rightPaddle.y + rightPaddle.height) {
+      ball.speedX *= -1;
     }
   }
 
@@ -164,6 +166,18 @@ function runProgram() {
     if (ball.x + ball.width >= boardWidth || ball.x <= boardLeft) {
       ball.x = boardWidth / 2;
       ball.y = boardHeight / 2;
+    }
+  }
+
+  function updateScore() {
+    
+    if (ball.x + ball.width >= boardWidth) {
+      leftPaddle.points += 1;
+      $("#player1Score").text(leftPaddle.points);
+    }
+    if (ball.x <= boardLeft) {
+      rightPaddle.points += 1;
+      $("#player2Score").text(rightPaddle.points);
     }
   }
 
