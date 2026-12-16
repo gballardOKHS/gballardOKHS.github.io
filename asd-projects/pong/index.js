@@ -202,17 +202,6 @@ function runProgram() {
     }
   }
 
-  function updateScore(scoreStr, change) {
-  // 1. Convert string to a number (fallback to 0 if empty or invalid)
-  const currentScore = Number(scoreStr) || 0;
-  
-  // 2. Add/subtract the change, clamping the minimum at 0
-  const newScore = Math.max(0, currentScore + change);
-  
-  // 3. Return as a string
-  return String(newScore);
-}
-
 
   // stops the game
   function endGame() {
