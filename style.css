@@ -65,7 +65,8 @@ main {
 }
 
 .sidebar-img {
-    border: 6px #004346 ridge;
+    border: 6px darkslategray double;
+    border-radius: 10px;
     width: 300px;
     height: 300px;
 }
@@ -78,6 +79,7 @@ main {
 /* interests section styles */
 #interests {
     border: 6px #28464b ridge;
+    border-radius: 10px;
     padding: 8px;
     margin-top: 20px;
 }
@@ -98,7 +100,7 @@ h2, h3 {
 
 #portfolio li {
   background: #646f4b;
-  border: 4px #646f4b ridge;
+  border: 4px #646f4b groove;
   padding: 10px;
   border-radius: 10px;
   margin-bottom: 10px;
