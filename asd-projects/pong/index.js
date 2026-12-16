@@ -39,6 +39,7 @@ function runProgram() {
     resetBall();
     paddleCollisions();
     wallCollisions();
+    updateScore();
   }
 
   /* 
@@ -59,7 +60,6 @@ function runProgram() {
     paddleInstance.y = parseFloat($(paddleId).css("right"));
     paddleInstance.speedX = 0;
     paddleInstance.speedY = 0;
-    paddleInstance.points = 0;
     return paddleInstance;
   }
 
@@ -72,7 +72,7 @@ function runProgram() {
     ballInstance.x = parseFloat($(ballId).css("left"));
     ballInstance.y = parseFloat($(ballId).css("top"));
     ballInstance.speedX = -5;
-    ballInstance.speedY = -5;
+    ballInstance.speedY = 5;
     return ballInstance;
   }
 
@@ -175,21 +175,44 @@ function runProgram() {
     if (ball.x + ball.width >= boardWidth || ball.x <= boardLeft) {
       ball.x = boardWidth / 2;
       ball.y = boardHeight / 2;
+      ball.speedX *= -1;
+      ball.speedY *= -1;
     }
   }
 
   // updates the score for each player
   function updateScore() {
-    
-    if (ball.x + ball.width >= boardWidth) {
-      leftPaddle.points += 1;
-      $("#player1Score").text(leftPaddle.points);
+    leftPaddle.points = 0;
+    rightPaddle.points = 0;
+     //If player 1 misses the ball//
+    if (ball.x < leftPaddle.x) {
+      leftPaddle.points--;
+      rightPaddle.points++;
     }
-    if (ball.x <= boardLeft) {
-      rightPaddle.points += 1;
+
+    //if player 2 misses the ball//
+    if (ball.x + ball.width > rightPaddle.x + rightPaddle.width) {
+      leftPaddle.points++;
+      rightPaddle.points--;
+      if (rightPaddle.points < 0) {
+        rightPaddle.points = 0;
+      }
+      $("#player1Score").text(leftPaddle.points);
       $("#player2Score").text(rightPaddle.points);
     }
   }
+
+  function updateScore(scoreStr, change) {
+  // 1. Convert string to a number (fallback to 0 if empty or invalid)
+  const currentScore = Number(scoreStr) || 0;
+  
+  // 2. Add/subtract the change, clamping the minimum at 0
+  const newScore = Math.max(0, currentScore + change);
+  
+  // 3. Return as a string
+  return String(newScore);
+}
+
 
   // stops the game
   function endGame() {
